@@ -1,0 +1,69 @@
+/* ==========================================================================
+   DEFAULT LAYOUT: Mobile View (For screens smaller than 772px)
+   ========================================================================== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Flexbox container allows divs to stack horizontally when width changes */
+.container {
+    display: flex;
+    flex-wrap: wrap;       /* Allows elements to wrap to the next line */
+    justify-content: space-between; /* Spreads elements out evenly */
+    gap: 20px;             
+}
+
+/* Mobile: Each div takes up 100% width (stacked vertically) */
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    width: 100%;           
+    box-sizing: border-box;
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+
+/* ==========================================================================
+   QUERY #1: Tablet View (Triggers at 772px)
+   ========================================================================== */
+@media screen and (min-width: 772px) {
+    /* Change layout so divs are 45% of viewport width (2-column layout) */
+    .card {
+        width: 45vw; 
+    }
+
+    /* Change images so they are no more than 30% of viewport height */
+    .card img {
+        max-height: 30vh;
+        object-fit: cover; /* Prevents the image from stretching or distorting */
+    }
+}
+
+
+/* ==========================================================================
+   QUERY #2: Large Screen View (Triggers at 998px)
+   ========================================================================== */
+@media screen and (min-width: 998px) {
+    /* Change layout so divs are 30% of viewport width (3-column layout) */
+    .card {
+        width: 30vw;
+    }
+    
+    /* No other changes needed here */
+}
